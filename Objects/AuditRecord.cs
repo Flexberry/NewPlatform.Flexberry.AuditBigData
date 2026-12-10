@@ -28,7 +28,7 @@ namespace NewPlatform.Flexberry.AuditBigData
     // *** End programmer edit section *** (AuditRecord CustomAttributes)
     [ClassStorage("Audit")]
     [AutoAltered()]
-    [AccessType(ICSSoft.STORMNET.AccessType.none)]
+    [AccessType(ICSSoft.STORMNET.AccessType.@this)]
     [View("AllFields", new string[] {
             "UserName",
             "UserLogin",
@@ -40,6 +40,24 @@ namespace NewPlatform.Flexberry.AuditBigData
             "Source",
             "SerializedFields",
             "HeadAuditEntity"})]
+    [View("AuditRecordE", new string[] {
+            "ObjectPrimaryKey",
+            "ObjectType",
+            "OperationTime",
+            "OperationType",
+            "ExecutionStatus",
+            "Source",
+            "UserName",
+            "UserLogin",
+            "SerializedFields"})]
+    [View("AuditRecordL", new string[] {
+            "ObjectPrimaryKey",
+            "ObjectType",
+            "OperationTime",
+            "OperationType",
+            "Source",
+            "UserName",
+            "UserLogin"})]
     public class AuditRecord : ICSSoft.STORMNET.DataObject
     {
         
@@ -74,7 +92,7 @@ namespace NewPlatform.Flexberry.AuditBigData
         // *** Start programmer edit section *** (AuditRecord.UserName CustomAttributes)
 
         // *** End programmer edit section *** (AuditRecord.UserName CustomAttributes)
-        [StrLen(255)]
+        [StrLen(1024)]
         public virtual string UserName
         {
             get
@@ -106,7 +124,7 @@ namespace NewPlatform.Flexberry.AuditBigData
         // *** Start programmer edit section *** (AuditRecord.UserLogin CustomAttributes)
 
         // *** End programmer edit section *** (AuditRecord.UserLogin CustomAttributes)
-        [StrLen(255)]
+        [StrLen(1024)]
         public virtual string UserLogin
         {
             get
@@ -138,7 +156,7 @@ namespace NewPlatform.Flexberry.AuditBigData
         // *** Start programmer edit section *** (AuditRecord.ObjectType CustomAttributes)
 
         // *** End programmer edit section *** (AuditRecord.ObjectType CustomAttributes)
-        [StrLen(255)]
+        [StrLen(1024)]
         public virtual string ObjectType
         {
             get
@@ -402,6 +420,28 @@ namespace NewPlatform.Flexberry.AuditBigData
                 get
                 {
                     return ICSSoft.STORMNET.Information.GetView("AllFields", typeof(NewPlatform.Flexberry.AuditBigData.AuditRecord));
+                }
+            }
+
+            /// <summary>
+            /// "AuditRecordE" view.
+            /// </summary>
+            public static ICSSoft.STORMNET.View AuditRecordE
+            {
+                get
+                {
+                    return ICSSoft.STORMNET.Information.GetView("AuditRecordE", typeof(NewPlatform.Flexberry.AuditBigData.AuditRecord));
+                }
+            }
+
+            /// <summary>
+            /// "AuditRecordL" view.
+            /// </summary>
+            public static ICSSoft.STORMNET.View AuditRecordL
+            {
+                get
+                {
+                    return ICSSoft.STORMNET.Information.GetView("AuditRecordL", typeof(NewPlatform.Flexberry.AuditBigData.AuditRecord));
                 }
             }
         }
