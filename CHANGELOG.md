@@ -5,11 +5,17 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [Unreleased]
 
 ### Added
-* Testing under .NET 10.
 
 ### Fixed
 
 ### Changed
-* Updated `NewPlatform.Flexberry.ORM` up to `8.0.0-beta06`.
+
+## [2.0.0] - 2026-12-10
+
+### Added
+* Testing under .NET 10.
+
+### Changed
+* Updated `NewPlatform.Flexberry.ORM` up to `8.0.0`.
 
 
